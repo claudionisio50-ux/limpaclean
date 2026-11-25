@@ -20,6 +20,10 @@ const buttonVariants = cva(
           "bg-action text-action-foreground shadow-action hover:bg-action-hover font-semibold",
         heroOutline:
           "border border-primary/30 bg-background/60 text-primary hover:bg-background font-semibold",
+        editorialPrimary:
+          "bg-editorial-action text-editorial-navy hover:bg-editorial-action-hover font-semibold shadow-action",
+        editorialOutline:
+          "border border-editorial-ink/70 bg-transparent text-editorial-ink hover:bg-editorial-ink/10 font-medium",
         service:
           "bg-accent text-primary hover:bg-primary hover:text-primary-foreground font-semibold",
       },

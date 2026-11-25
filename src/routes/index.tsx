@@ -2,8 +2,9 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import {
   ArrowUpRight,
+  ArrowRight,
   Building2,
-  CalendarDays,
+  Check,
   Clock3,
   Droplets,
   House,
@@ -28,6 +29,7 @@ import { QuoteForm } from "@/components/quote-form";
 import { BeforeAfter } from "@/components/before-after";
 import { CleanGallery } from "@/components/clean-gallery";
 import { business, whatsappUrl } from "@/lib/clean-business";
+import apartmentAsset from "@/assets/serra-apartment.asset.json";
 
 const title = "Limpa Clean | Limpeza Pós-Obra e Residencial na Serra e Vitória/ES";
 const description =
@@ -175,6 +177,13 @@ function WhatsAppButton({
 
 function Index() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [headerSolid, setHeaderSolid] = useState(false);
+  useEffect(() => {
+    const onScroll = () => setHeaderSolid(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     document.documentElement.classList.add("motion-ready");
@@ -197,19 +206,7 @@ function Index() {
   }, []);
   return (
     <>
-      <div id="inicio" className="topbar">
-        <div className="site-container">
-          <span>
-            <MapPin />
-            Cuidando de lares na Serra e em Vitória/ES
-          </span>
-          <span className="topbar-hours">
-            <Clock3 />
-            {business.hours}
-          </span>
-        </div>
-      </div>
-      <header className="site-header">
+      <header className={`site-header editorial-header${headerSolid || menuOpen ? " is-solid" : ""}`}>
         <div className="site-container header-inner">
           <Brand />
           <nav className="desktop-nav" aria-label="Menu principal">
@@ -243,79 +240,43 @@ function Index() {
         )}
       </header>
       <main>
-        <section className="hero">
-          <div className="site-container hero-content">
-            <span className="hero-location">
-              <MapPin />
-              SERRA E VITÓRIA / ES
-            </span>
-            <p className="hero-kicker">Minha excelência na limpeza</p>
-            <h1>
-              <span className="script-text">agora também</span>na sua{" "}
-              <span className="obra">OBRA!</span>
-            </h1>
-            <p className="hero-description">
-              Uma residência de alto padrão merece uma limpeza profissional à altura. Limpeza
-              residencial, pós-obra e higienização na Serra e em Vitória.
-            </p>
-            <div className="hero-actions">
-              <Button variant="whatsapp" size="cta" asChild>
-                <a href="#orcamento">
-                  <CalendarDays />
-                  Fazer orçamento
-                  <ArrowUpRight />
-                </a>
-              </Button>
-              <Button variant="heroOutline" size="cta" asChild>
-                <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
-                  <MessageCircle />
-                  Chamar no WhatsApp
-                </a>
-              </Button>
-            </div>
-            <div className="hero-proof">
-              <a href={business.maps} target="_blank" rel="noopener noreferrer">
-                <span className="hero-stars" aria-hidden="true">
-                  {Array.from({ length: 5 }, (_, i) => (
-                    <Star key={i} />
-                  ))}
-                </span>
-                Avaliação 5,0 no Google
-              </a>
-              <span>
-                <MapPin />
-                Atendimento na Serra e Vitória
-              </span>
-            </div>
-          </div>
-          <div className="hero-figure">
-            <div className="hero-blob" aria-hidden="true">
-              <span className="spark spark-1">✦</span>
-              <span className="spark spark-2">✦</span>
-              <span className="spark spark-3">✦</span>
-            </div>
-            {business.teamPhoto ? (
-              <img
-                className="hero-cutout"
-                src={business.teamPhoto}
-                alt="Rosimary e equipe Limpa Clean"
-                fetchPriority="high"
-              />
-            ) : (
-              <div className="hero-cutout hero-placeholder" role="img" aria-label="Espaço para a foto da equipe">
-                <UserRound />
-                <UserRound />
-                <small>Foto da equipe (PNG recortado)</small>
+        <section id="inicio" className="editorial-hero">
+          <img
+            className="editorial-image"
+            src={apartmentAsset.url}
+            alt="Apartamento vazio e impecável com piso brilhante e vista panorâmica inspirada na orla da Serra e no Mestre Álvaro, imagem gerada por IA"
+            fetchPriority="high"
+            width={1672}
+            height={940}
+          />
+          <div className="editorial-wash" aria-hidden="true" />
+          <div className="site-container editorial-content">
+            <div className="editorial-copy">
+              <p className="editorial-eyebrow">LIMPA CLEAN · PÓS-OBRA E HIGIENIZAÇÃO · SERRA E VITÓRIA/ES</p>
+              <h1>
+                <span>Sua obra termina.</span>
+                <em>A nossa entrega<br />começa.</em>
+              </h1>
+              <p className="editorial-description">
+                Limpeza pós-obra, residencial e higienização para casas, apartamentos e áreas gourmet na Serra e em Vitória. Seu imóvel limpo, cheiroso e renovado.
+              </p>
+              <div className="editorial-actions">
+                <Button variant="editorialPrimary" size="cta" asChild>
+                  <a href="#orcamento">Solicitar orçamento <ArrowRight /></a>
+                </Button>
+                <Button variant="editorialOutline" size="cta" asChild>
+                  <a href={whatsappUrl("Olá, Limpa Clean! Gostaria de um orçamento.")} target="_blank" rel="noopener noreferrer">
+                    <MessageCircle /> Falar no WhatsApp
+                  </a>
+                </Button>
               </div>
-            )}
-            <div className="hero-badge">
-              Seu imóvel limpo, <span>cheiroso</span> e renovado!
-              <svg viewBox="0 0 120 12" aria-hidden="true">
-                <path d="M2 8 Q60 -2 118 8" />
-              </svg>
+              <ul className="editorial-assurances">
+                <li><Check /> Vistoria antes do serviço</li>
+                <li><Check /> Equipe uniformizada</li>
+                <li><Check /> Garantia de retoque</li>
+              </ul>
             </div>
           </div>
-          <div className="hero-wave" aria-hidden="true" />
         </section>
         <div className="trust-strip">
           <div className="site-container trust-items">
@@ -662,7 +623,7 @@ function Index() {
           </div>
         </div>
       </footer>
-      <Button variant="whatsapp" size="icon" className="floating-whatsapp" asChild>
+      <Button variant="editorialPrimary" size="icon" className="floating-whatsapp" asChild>
         <a
           href={whatsappUrl()}
           target="_blank"

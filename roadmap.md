@@ -4,3 +4,4 @@
 - [x] Verificar formulário, imagens e apresentação em computador e celular.
 - [ ] Substituir logo e foto ilustrativas pelos materiais reais (aguardando envio).
 - [x] Confirmar quem fornece os produtos de limpeza: a equipe leva.
+- [x] Refazer a abertura editorial com imagem gerada, menu transparente e verificar computador/celular.

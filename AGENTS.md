@@ -33,3 +33,4 @@ use the editor.
 - Keep the marketing experience on the index route with section anchors, as explicitly requested for this one-page site.
 - Keep editable gallery data and WhatsApp message construction in browser-safe modules; quotes are composed locally without persistence or a backend.
 - Use global semantic design tokens and shared Button variants for the site's presentation and actions.
+- Scope the editorial opening and transparent-to-solid header styles separately from other sections so future opening changes preserve the rest of the site.
