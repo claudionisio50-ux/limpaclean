@@ -1,0 +1,79 @@
+export const business = {
+  name: "Limpa Clean – Higienização e Limpeza",
+  phone: "5527999024750",
+  secondPhone: "5527996234108",
+  instagram: "https://instagram.com/rosimarylimpeza20f",
+  maps: "https://maps.app.goo.gl/2p5NfQrUvCpB43wr6",
+  hours: "Segunda a sábado, 7h às 18h",
+  cleaningProductsProvider: "team" as const,
+};
+
+export function whatsappUrl(
+  message = "Olá, Limpa Clean! Gostaria de agendar uma limpeza e solicitar um orçamento.",
+  phone = business.phone,
+) {
+  return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+}
+
+export const serviceOptions = [
+  "Pós-obra",
+  "Pós-reforma",
+  "Residencial",
+  "Limpeza completa",
+  "Mudança",
+  "Área gourmet",
+  "Área externa",
+];
+export const propertyOptions = ["Casa", "Apartamento", "Cobertura", "Kitnet", "Sala comercial"];
+export const neighborhoods = [
+  "Laranjeiras",
+  "Jacaraípe",
+  "Manguinhos",
+  "Colina de Laranjeiras",
+  "Morada de Laranjeiras",
+  "Cidade Pomar",
+  "Serra Sede",
+  "Carapina",
+  "Feu Rosa",
+  "André Carloni",
+  "Vitória",
+  "Outro",
+];
+export const extraOptions = [
+  "Janelas e vidros",
+  "Interior de armários",
+  "Geladeira e fogão por dentro",
+  "Área externa/quintal",
+  "Área gourmet",
+];
+
+export type Quote = {
+  service: string;
+  property: string;
+  rooms: string;
+  bathrooms: string;
+  area: string;
+  dirt: string;
+  extras: string[];
+  neighborhood: string;
+  otherNeighborhood: string;
+  date: string;
+  name: string;
+};
+
+export function quoteMessage(q: Quote) {
+  const dateParts = q.date.split("-");
+  const formattedDate =
+    dateParts.length === 3 ? `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}` : "A combinar";
+  return [
+    "Olá, Limpa Clean! Gostaria de um orçamento:",
+    `Serviço: ${q.service}`,
+    `Imóvel: ${q.property}, ${q.rooms} ${q.rooms === "1" ? "quarto" : "quartos"}, ${q.bathrooms} ${q.bathrooms === "1" ? "banheiro" : "banheiros"}`,
+    ...(q.area ? [`Metragem: ${q.area} m²`] : []),
+    `Sujeira: ${q.dirt}`,
+    `Extras: ${q.extras.length ? q.extras.join(", ") : "Nenhum"}`,
+    `Bairro/cidade: ${q.neighborhood === "Outro" ? q.otherNeighborhood : q.neighborhood}`,
+    `Data: ${formattedDate}`,
+    `Nome: ${q.name.trim()}`,
+  ].join("\n");
+}

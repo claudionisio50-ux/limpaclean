@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application conventions
+- Keep the marketing experience on the index route with section anchors, as explicitly requested for this one-page site.
+- Keep editable gallery data and WhatsApp message construction in browser-safe modules; quotes are composed locally without persistence or a backend.
+- Use global semantic design tokens and shared Button variants for the site's presentation and actions.
