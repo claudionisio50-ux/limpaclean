@@ -951,6 +951,8 @@
   gap: 22px;
 }
 .review-card {
+  display: flex;
+  flex-direction: column;
   background: var(--background);
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -967,7 +969,9 @@
   fill: currentColor;
 }
 .review-card blockquote {
-  font-size: 13px;
+  flex: 1;
+  font-size: 15px;
+  line-height: 1.7;
   color: var(--muted-foreground);
   padding-block: 25px;
 }
@@ -987,12 +991,12 @@
   color: var(--primary);
 }
 .review-person strong {
-  font-size: 10px;
+  font-size: 13px;
 }
 .review-person small {
   display: block;
   color: var(--muted-foreground);
-  font-size: 9px;
+  font-size: 11px;
   margin-top: 3px;
 }
 .review-note {

@@ -120,6 +120,33 @@ const services = [
     text: "Transparência, brilho e cuidado. Um novo olhar para seus ambientes.",
   },
 ];
+const testimonials = [
+  {
+    name: "Franciel Trindade",
+    text: "Uma pessoa bacana que atende a gente bem, faz o seu serviço com eficiência, muito atenciosa.",
+    google: true,
+  },
+  {
+    name: "Gislane Fagundes",
+    text: "O serviço é excelente, mais limpo impossível, profissional super atenciosa e prestativa 👏🏽👏🏽",
+    google: true,
+  },
+  {
+    name: "Rosana Neves",
+    text: "Perfeita, uma ótima profissional, super indico.",
+    google: true,
+  },
+  {
+    name: "Cliente da Limpa Clean",
+    text: "Trabalho impecável, super indico eles, ótimo profissional, e entrega o que faz.",
+    google: false,
+  },
+  {
+    name: "Cliente da Limpa Clean",
+    text: "Perfeita em cada detalhe 👏🏻👏🏻👏🏻👏🏻",
+    google: false,
+  },
+];
 const faqs = [
   [
     "Preciso fornecer os produtos de limpeza?",
@@ -396,30 +423,31 @@ function Index() {
               <h2>
                 Quem recebe esse cuidado, <span className="script-text">sente.</span>
               </h2>
-              <p>Um espaço para as histórias dos nossos clientes.</p>
+              <p>O cuidado da Limpa Clean nas palavras de quem já conhece.</p>
             </div>
             <div className="reviews-grid">
-              {["Laranjeiras", "Jacaraípe", "Cidade Pomar"].map((neighborhood) => (
-                <article className="review-card reveal" key={neighborhood}>
-                  <div className="review-stars" aria-label="5 estrelas ilustrativas">
-                    {Array.from({ length: 5 }, (_, i) => (
-                      <Star key={i} />
-                    ))}
-                  </div>
-                  <blockquote>“[depoimento de cliente]”</blockquote>
+              {testimonials.map((review) => (
+                <article className="review-card reveal" key={review.text}>
+                  {review.google && (
+                    <div className="review-stars" aria-label="5 de 5 estrelas">
+                      {Array.from({ length: 5 }, (_, i) => (
+                        <Star key={i} aria-hidden="true" />
+                      ))}
+                    </div>
+                  )}
+                  <blockquote>“{review.text}”</blockquote>
                   <div className="review-person">
-                    <span className="review-avatar">
-                      <UserRound size={17} />
+                    <span className="review-avatar" aria-hidden="true">
+                      {review.google ? review.name.charAt(0) : <UserRound size={17} />}
                     </span>
                     <div>
-                      <strong>[Nome do cliente]</strong>
-                      <small>{neighborhood}, Serra/ES</small>
+                      <strong>{review.name}</strong>
+                      <small>{review.google ? "Avaliação no Google" : "Depoimento de cliente"}</small>
                     </div>
                   </div>
                 </article>
               ))}
             </div>
-            <p className="review-note">Depoimentos ilustrativos, aguardando avaliações reais.</p>
             <div className="section-button">
               <Button variant="heroOutline" size="cta" asChild>
                 <a href={business.maps} target="_blank" rel="noopener noreferrer">
