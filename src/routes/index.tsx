@@ -30,7 +30,7 @@ import { BeforeAfter } from "@/components/before-after";
 import { CleanGallery } from "@/components/clean-gallery";
 import { business, whatsappUrl } from "@/lib/clean-business";
 import apartmentAsset from "@/assets/serra-apartment.asset.json";
-import limpaCleanLogo from "@/assets/limpa-clean-logo.jpg";
+import limpaCleanLogo from "@/assets/limpa-clean-logo-premium-clean.png";
 
 const title = "Limpa Clean | Limpeza Pós-Obra e Residencial na Serra e Vitória/ES";
 const description =
