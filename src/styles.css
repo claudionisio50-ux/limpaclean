@@ -45,8 +45,8 @@
   --editorial-action: #7AC943;
   --editorial-action-hover: oklch(0.72 0.176 134);
   --editorial-ink: oklch(1 0 0);
-  --editorial-wash: linear-gradient(90deg, color-mix(in srgb, var(--editorial-navy) 85%, transparent) 0%, color-mix(in srgb, var(--editorial-navy) 80%, transparent) 28%, color-mix(in srgb, var(--editorial-navy) 48%, transparent) 52%, transparent 75%);
-  --editorial-mobile-wash: linear-gradient(90deg, color-mix(in srgb, var(--editorial-navy) 92%, transparent), color-mix(in srgb, var(--editorial-navy) 75%, transparent));
+  --editorial-wash: linear-gradient(90deg, rgba(10, 42, 110, 0.70) 0%, rgba(10, 42, 110, 0.45) 35%, rgba(10, 42, 110, 0.10) 60%, rgba(10, 42, 110, 0) 75%);
+  --editorial-mobile-wash: linear-gradient(0deg, rgba(10, 42, 110, 0.80) 0%, rgba(10, 42, 110, 0.50) 45%, rgba(10, 42, 110, 0.15) 75%, rgba(10, 42, 110, 0.05) 100%);
 }
 @theme inline {
   --font-sans: "Inter", sans-serif;
@@ -1944,6 +1944,10 @@
   animation: editorial-zoom 24s ease-in-out infinite alternate;
 }
 .editorial-wash { background: var(--editorial-wash); }
+.editorial-eyebrow, .editorial-hero h1, .editorial-description, .editorial-assurances {
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+.editorial-hero h1 em, .editorial-eyebrow { text-shadow: 0 2px 16px rgba(0, 0, 0, 0.5); }
 .editorial-content { padding-block: 160px 90px; }
 .editorial-copy { width: 58%; max-width: 720px; }
 .editorial-eyebrow {
@@ -2012,7 +2016,15 @@
 }
 @media (max-width: 850px) {
   .editorial-header .header-inner { min-height: 76px; }
-  .editorial-content { padding-block: 124px 62px; }
+  .editorial-header:not(.is-solid)::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, rgba(10, 42, 110, 0.62) 0%, rgba(10, 42, 110, 0.28) 55%, rgba(10, 42, 110, 0) 100%);
+  }
+  .editorial-hero { align-items: flex-end; }
+  .editorial-content { padding-block: 124px 72px; }
   .editorial-copy { width: 100%; max-width: 600px; }
   .editorial-wash { background: var(--editorial-mobile-wash); }
   .editorial-hero h1 { font-size: 58px; }

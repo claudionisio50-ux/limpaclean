@@ -5,3 +5,4 @@
 - [ ] Substituir logo e foto ilustrativas pelos materiais reais (aguardando envio).
 - [x] Confirmar quem fornece os produtos de limpeza: a equipe leva.
 - [x] Refazer a abertura editorial com imagem gerada, menu transparente e verificar computador/celular.
+- [x] Suavizar a sobreposição da abertura para deixar a foto mais visível, com sombra nos textos.
