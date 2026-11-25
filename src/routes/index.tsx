@@ -271,9 +271,6 @@ function Index() {
           <div className="editorial-wash" aria-hidden="true" />
           <div className="site-container editorial-content">
             <div className="editorial-copy">
-              <div className="hero-logo-card">
-                <img src={limpaCleanLogo} alt="Limpa Clean — Higienização e Limpeza" />
-              </div>
               <p className="editorial-eyebrow">LIMPA CLEAN · PÓS-OBRA E HIGIENIZAÇÃO · SERRA E VITÓRIA/ES</p>
               <h1>
                 <span>Sua obra termina.</span>
