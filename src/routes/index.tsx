@@ -28,7 +28,6 @@ import { QuoteForm } from "@/components/quote-form";
 import { BeforeAfter } from "@/components/before-after";
 import { CleanGallery } from "@/components/clean-gallery";
 import { business, whatsappUrl } from "@/lib/clean-business";
-import team from "@/assets/team.asset.json";
 
 const title = "Limpa Clean | Limpeza Pós-Obra e Residencial na Serra e Vitória/ES";
 const description =
@@ -245,13 +244,6 @@ function Index() {
       </header>
       <main>
         <section className="hero">
-          <img
-            className="hero-image"
-            src={team.url}
-            alt="Imagem ilustrativa de uma dupla de profissionais de limpeza em uma sala clara e moderna"
-            fetchPriority="high"
-          />
-          <div className="hero-wash" />
           <div className="site-container hero-content">
             <span className="hero-location">
               <MapPin />
@@ -281,18 +273,47 @@ function Index() {
                 </a>
               </Button>
             </div>
-            <div className="hero-footnote">
-              <ShieldCheck />
-              Cuidado profissional. Atendimento com carinho.
+            <div className="hero-proof">
+              <a href={business.maps} target="_blank" rel="noopener noreferrer">
+                <span className="hero-stars" aria-hidden="true">
+                  {Array.from({ length: 5 }, (_, i) => (
+                    <Star key={i} />
+                  ))}
+                </span>
+                Avaliação 5,0 no Google
+              </a>
+              <span>
+                <MapPin />
+                Atendimento na Serra e Vitória
+              </span>
             </div>
           </div>
-          <div className="hero-seal">
-            <Sparkles />
-            <span>
-              Seu imóvel limpo,
-              <br />
-              <em>cheiroso e renovado!</em>
-            </span>
+          <div className="hero-figure">
+            <div className="hero-blob" aria-hidden="true">
+              <span className="spark spark-1">✦</span>
+              <span className="spark spark-2">✦</span>
+              <span className="spark spark-3">✦</span>
+            </div>
+            {business.teamPhoto ? (
+              <img
+                className="hero-cutout"
+                src={business.teamPhoto}
+                alt="Rosimary e equipe Limpa Clean"
+                fetchPriority="high"
+              />
+            ) : (
+              <div className="hero-cutout hero-placeholder" role="img" aria-label="Espaço para a foto da equipe">
+                <UserRound />
+                <UserRound />
+                <small>Foto da equipe (PNG recortado)</small>
+              </div>
+            )}
+            <div className="hero-badge">
+              Seu imóvel limpo, <span>cheiroso</span> e renovado!
+              <svg viewBox="0 0 120 12" aria-hidden="true">
+                <path d="M2 8 Q60 -2 118 8" />
+              </svg>
+            </div>
           </div>
           <div className="hero-wave" aria-hidden="true" />
         </section>

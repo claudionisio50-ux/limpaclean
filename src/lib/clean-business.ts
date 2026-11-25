@@ -5,6 +5,8 @@ export const business = {
   instagram: "https://instagram.com/rosimarylimpeza20f",
   maps: "https://maps.app.goo.gl/2p5NfQrUvCpB43wr6",
   hours: "Segunda a sábado, 7h às 18h",
+  /** URL da foto recortada (PNG transparente) da equipe; null mostra o espaço reservado. */
+  teamPhoto: null as string | null,
   cleaningProductsProvider: "team" as const,
 };
 
