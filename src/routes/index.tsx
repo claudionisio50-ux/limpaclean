@@ -30,6 +30,7 @@ import { BeforeAfter } from "@/components/before-after";
 import { CleanGallery } from "@/components/clean-gallery";
 import { business, whatsappUrl } from "@/lib/clean-business";
 import apartmentAsset from "@/assets/serra-apartment.asset.json";
+import limpaCleanLogo from "@/assets/limpa-clean-logo.jpg";
 
 const title = "Limpa Clean | Limpeza Pós-Obra e Residencial na Serra e Vitória/ES";
 const description =
@@ -171,16 +172,7 @@ const faqs = [
 function Brand() {
   return (
     <a href="#inicio" className="brand" aria-label="Limpa Clean, início">
-      <span className="brand-mark" aria-hidden="true">
-        <House className="brand-house" />
-        <Leaf className="brand-leaf" />
-      </span>
-      <span className="brand-text">
-        <strong>
-          Limpa <span>Clean</span>
-        </strong>
-        <small>HIGIENIZAÇÃO E LIMPEZA</small>
-      </span>
+      <img className="brand-logo" src={limpaCleanLogo} alt="Limpa Clean — Higienização e Limpeza" />
     </a>
   );
 }
@@ -279,6 +271,9 @@ function Index() {
           <div className="editorial-wash" aria-hidden="true" />
           <div className="site-container editorial-content">
             <div className="editorial-copy">
+              <div className="hero-logo-card">
+                <img src={limpaCleanLogo} alt="Limpa Clean — Higienização e Limpeza" />
+              </div>
               <p className="editorial-eyebrow">LIMPA CLEAN · PÓS-OBRA E HIGIENIZAÇÃO · SERRA E VITÓRIA/ES</p>
               <h1>
                 <span>Sua obra termina.</span>
