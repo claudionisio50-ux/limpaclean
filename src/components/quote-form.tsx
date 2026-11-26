@@ -13,6 +13,7 @@ import {
 
 const initialQuote: Quote = {
   service: "Pós-obra",
+  duration: "4 horas",
   property: "Casa",
   rooms: "2",
   bathrooms: "1",
@@ -99,6 +100,7 @@ export function QuoteForm() {
           </div>
           <div className="form-grid">
             {selectField("Tipo de serviço", "service", serviceOptions)}
+            {selectField("Duração do serviço", "duration", ["4 horas", "6 horas", "8 horas"])}
             {selectField("Tipo de imóvel", "property", propertyOptions)}
             {selectField("Quartos", "rooms", ["1", "2", "3", "4+"])}
             {selectField("Banheiros", "bathrooms", ["1", "2", "3+"])}

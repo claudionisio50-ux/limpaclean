@@ -3,6 +3,7 @@ import { business, quoteMessage, whatsappUrl, type Quote } from "./clean-busines
 
 const quote: Quote = {
   service: "Pós-obra",
+  duration: "4 horas",
   property: "Apartamento",
   rooms: "2",
   bathrooms: "1",
@@ -21,6 +22,7 @@ describe("Orçamento da Limpa Clean", () => {
   });
   it("inclui respostas, extras, metragem e data formatada sem calcular preço", () => {
     expect(quoteMessage(quote)).toContain("Imóvel: Apartamento, 2 quartos, 1 banheiro");
+    expect(quoteMessage(quote)).toContain("Duração: 4 horas");
     expect(quoteMessage(quote)).toContain("Data: 05/12/2026");
     expect(quoteMessage(quote)).toContain("Extras: Janelas e vidros");
     expect(quoteMessage(quote)).toContain("Bairro/cidade: Laranjeiras");

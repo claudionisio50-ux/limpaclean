@@ -51,6 +51,7 @@ export const extraOptions = [
 
 export type Quote = {
   service: string;
+  duration: string;
   property: string;
   rooms: string;
   bathrooms: string;
@@ -70,6 +71,7 @@ export function quoteMessage(q: Quote) {
   return [
     "Olá, Limpa Clean! Gostaria de um orçamento:",
     `Serviço: ${q.service}`,
+    `Duração: ${q.duration}`,
     `Imóvel: ${q.property}, ${q.rooms} ${q.rooms === "1" ? "quarto" : "quartos"}, ${q.bathrooms} ${q.bathrooms === "1" ? "banheiro" : "banheiros"}`,
     ...(q.area ? [`Metragem: ${q.area} m²`] : []),
     `Sujeira: ${q.dirt}`,
