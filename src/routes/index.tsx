@@ -121,6 +121,40 @@ const services = [
     text: "Transparência, brilho e cuidado. Um novo olhar para seus ambientes.",
   },
 ];
+const packages = [
+  {
+    name: "Standard",
+    price: "R$ 390",
+    features: [
+      "1 ou 2 profissionais",
+      "4 horas de limpeza",
+      "Limpeza geral da casa/apartamento",
+      "Banheiro e cozinha",
+    ],
+  },
+  {
+    name: "Premium",
+    price: "R$ 550",
+    note: "Economize R$ 140 em relação a 6 horas no pacote personalizado",
+    featured: true,
+    features: [
+      "2 profissionais",
+      "6 horas de limpeza",
+      "Limpeza geral da casa/apartamento",
+      "Banheiro e cozinha",
+      "Janelas e portas",
+    ],
+  },
+  {
+    name: "Personalizado",
+    price: "R$ 115 por hora",
+    features: [
+      "2 profissionais",
+      "Visita adaptada à sua necessidade",
+      "Foco nas suas prioridades",
+    ],
+  },
+];
 const testimonials = [
   {
     name: "Franciel Trindade",
@@ -366,6 +400,44 @@ function Index() {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+        <section id="pacotes" className="packages-section section-space">
+          <div className="site-container">
+            <div className="section-heading centered packages-heading reveal">
+              <span className="eyebrow">NOSSOS PACOTES</span>
+              <h2>Escolha o pacote ideal para você</h2>
+              <p>Preços claros, equipe treinada e resultado garantido.</p>
+            </div>
+            <div className="package-grid">
+              {packages.map((pkg) => (
+                <article className={`package-card reveal${pkg.featured ? " package-card-featured" : ""}`} key={pkg.name}>
+                  {pkg.featured && <span className="package-badge">Mais completo</span>}
+                  <div className="package-card-top">
+                    <span className="package-label">Pacote</span>
+                    <h3>{pkg.name}</h3>
+                  </div>
+                  <div className="package-price">{pkg.price}</div>
+                  {pkg.note && <p className="package-note">{pkg.note}</p>}
+                  <ul className="package-features">
+                    {pkg.features.map((feature) => (
+                      <li key={feature}><Check /> {feature}</li>
+                    ))}
+                  </ul>
+                  <Button variant="whatsapp" size="cta" className="package-cta" asChild>
+                    <a
+                      href={whatsappUrl(`Olá! Quero contratar o Pacote ${pkg.name}.`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Contratar este pacote
+                      <ArrowUpRight />
+                    </a>
+                  </Button>
+                </article>
+              ))}
+            </div>
+            <p className="packages-disclaimer">Valores sujeitos a confirmação após avaliação do imóvel.</p>
           </div>
         </section>
         <QuoteForm />
