@@ -54,7 +54,7 @@ export const Route = createFileRoute("/")({
           additionalType: "https://schema.org/HouseCleaning",
           name: business.name,
           description,
-          telephone: ["+5521980234309"],
+          telephone: ["+5527999451591"],
           address: {
             "@type": "PostalAddress",
             streetAddress: "R. Pinha, Cidade Pomar",

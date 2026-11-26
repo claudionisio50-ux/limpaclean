@@ -17,7 +17,7 @@ const quote: Quote = {
 };
 describe("Orçamento da Limpa Clean", () => {
   it("usa o WhatsApp principal em orçamentos e serviços", () => {
-    expect(new URL(whatsappUrl(quoteMessage(quote))).pathname).toBe("/5521980234309");
+    expect(new URL(whatsappUrl(quoteMessage(quote))).pathname).toBe("/5527999451591");
     expect(new URL(whatsappUrl("Quero Pós-obra")).searchParams.get("text")).toBe("Quero Pós-obra");
   });
   it("inclui respostas, extras, metragem e data formatada sem calcular preço", () => {
