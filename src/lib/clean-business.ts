@@ -17,6 +17,15 @@ export function whatsappUrl(
   return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
 }
 
+export function postWorkEstimate(duration: string) {
+  if (duration === "Mais de 10 dias") return null;
+  const days = Number.parseInt(duration, 10);
+  if (!Number.isInteger(days) || days < 1 || days > 10) return null;
+  return new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" })
+    .format(1497 + (days - 1) * 1000)
+    .replace(/\u00a0/g, " ");
+}
+
 export const serviceOptions = [
   "Pós-obra",
   "Pós-reforma",
@@ -68,10 +77,16 @@ export function quoteMessage(q: Quote) {
   const dateParts = q.date.split("-");
   const formattedDate =
     dateParts.length === 3 ? `${dateParts[2]}/${dateParts[1]}/${dateParts[0]}` : "A combinar";
-  return [
+  const lines = [
     "Olá, Limpa Clean! Gostaria de um orçamento:",
     `Serviço: ${q.service}`,
     `Duração: ${q.duration}`,
+    ...(q.service === "Pós-obra"
+      ? [
+          `Quantidade de dias: ${q.duration}`,
+          `Valor estimado: ${postWorkEstimate(q.duration) ?? "Orçamento sob consulta"}`,
+        ]
+      : []),
     `Imóvel: ${q.property}, ${q.rooms} ${q.rooms === "1" ? "quarto" : "quartos"}, ${q.bathrooms} ${q.bathrooms === "1" ? "banheiro" : "banheiros"}`,
     ...(q.area ? [`Metragem: ${q.area} m²`] : []),
     `Sujeira: ${q.dirt}`,
@@ -79,5 +94,6 @@ export function quoteMessage(q: Quote) {
     `Bairro/cidade: ${q.neighborhood === "Outro" ? q.otherNeighborhood : q.neighborhood}`,
     `Data: ${formattedDate}`,
     `Nome: ${q.name.trim()}`,
-  ].join("\n");
+  ];
+  return lines.join("\n");
 }

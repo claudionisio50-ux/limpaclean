@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import {
   extraOptions,
   neighborhoods,
+  postWorkEstimate,
   propertyOptions,
   quoteMessage,
   serviceOptions,
@@ -13,7 +14,7 @@ import {
 
 const initialQuote: Quote = {
   service: "Pós-obra",
-  duration: "4 horas",
+  duration: "1 dia",
   property: "Casa",
   rooms: "2",
   bathrooms: "1",
@@ -29,8 +30,14 @@ const initialQuote: Quote = {
 export function QuoteForm() {
   const [quote, setQuote] = useState(initialQuote);
   const [sent, setSent] = useState(false);
+  const isPostWork = quote.service === "Pós-obra";
+  const postWorkPrice = isPostWork ? postWorkEstimate(quote.duration) : null;
   const update = (key: keyof Quote, value: string) => {
-    setQuote((q) => ({ ...q, [key]: value }));
+    setQuote((q) => ({
+      ...q,
+      [key]: value,
+      ...(key === "service" ? { duration: value === "Pós-obra" ? "1 dia" : "4 horas" } : {}),
+    }));
     setSent(false);
   };
   function submit(event: FormEvent<HTMLFormElement>) {
@@ -99,8 +106,19 @@ export function QuoteForm() {
             <ShieldCheck />
           </div>
           <div className="form-grid">
-            {selectField("Tipo de serviço", "service", serviceOptions)}
-            {selectField("Duração do serviço", "duration", ["4 horas", "6 horas", "8 horas"])}
+            <label className="form-field">
+              <span>Tipo de serviço</span>
+              <select value={quote.service} onChange={(e) => update("service", e.target.value)}>
+                {serviceOptions.map((option) => <option key={option}>{option}</option>)}
+              </select>
+            </label>
+            {selectField(
+              isPostWork ? "Quantidade de dias" : "Duração do serviço",
+              "duration",
+              isPostWork
+                ? [...Array.from({ length: 10 }, (_, index) => `${index + 1} ${index === 0 ? "dia" : "dias"}`), "Mais de 10 dias"]
+                : ["4 horas", "6 horas", "8 horas"],
+            )}
             {selectField("Tipo de imóvel", "property", propertyOptions)}
             {selectField("Quartos", "rooms", ["1", "2", "3", "4+"])}
             {selectField("Banheiros", "bathrooms", ["1", "2", "3+"])}
@@ -175,12 +193,20 @@ export function QuoteForm() {
               />
             </label>
           </div>
+          {isPostWork && (
+            <div className="quote-estimate" role="status" aria-live="polite">
+              <strong>{postWorkPrice ? `Valor estimado: ${postWorkPrice}` : "Orçamento sob consulta"}</strong>
+              <span>Valor estimado. O orçamento final é confirmado após avaliação do imóvel.</span>
+            </div>
+          )}
           <Button variant="whatsapp" size="cta" className="form-submit" type="submit">
             <MessageCircle />
-            Agendar meu horário pelo WhatsApp
+            {isPostWork ? "Solicitar orçamento pelo WhatsApp" : "Agendar meu horário pelo WhatsApp"}
             <ArrowUpRight />
           </Button>
-          <p className="form-note">Responderemos com o valor pelo WhatsApp em poucos minutos.</p>
+          <p className="form-note">
+            {isPostWork ? "Enviaremos a confirmação do valor pelo WhatsApp." : "Responderemos com o valor pelo WhatsApp em poucos minutos."}
+          </p>
           {sent && (
             <p className="form-success" role="status">
               Seu orçamento está pronto no WhatsApp. Envie a mensagem para nossa equipe!

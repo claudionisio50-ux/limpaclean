@@ -818,6 +818,25 @@
 .form-wide {
   grid-column: 1/-1;
 }
+.quote-estimate {
+  display: grid;
+  gap: 6px;
+  margin-top: 21px;
+  padding: 15px 17px;
+  border: 1px solid color-mix(in srgb, var(--action) 60%, var(--border));
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--soft-green) 68%, var(--background));
+}
+.quote-estimate strong {
+  color: var(--primary);
+  font-size: 16px;
+  font-weight: 800;
+}
+.quote-estimate span {
+  color: var(--muted-foreground);
+  font-size: 9px;
+  line-height: 1.5;
+}
 .form-submit {
   width: 100%;
   margin-top: 23px;

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { business, quoteMessage, whatsappUrl, type Quote } from "./clean-business";
+import { business, postWorkEstimate, quoteMessage, whatsappUrl, type Quote } from "./clean-business";
 
 const quote: Quote = {
-  service: "Pós-obra",
+  service: "Residencial",
   duration: "4 horas",
   property: "Apartamento",
   rooms: "2",
@@ -46,5 +46,18 @@ describe("Orçamento da Limpa Clean", () => {
   });
   it("a equipe fornece os produtos de limpeza", () => {
     expect(business.cleaningProductsProvider).toBe("team");
+  });
+  it("calcula os valores de pós-obra em reais", () => {
+    expect(postWorkEstimate("1 dia")).toBe("R$ 1.497,00");
+    expect(postWorkEstimate("2 dias")).toBe("R$ 2.497,00");
+    expect(postWorkEstimate("10 dias")).toBe("R$ 10.497,00");
+    expect(postWorkEstimate("Mais de 10 dias")).toBeNull();
+  });
+  it("inclui dias e valor estimado somente para pós-obra", () => {
+    const message = quoteMessage({ ...quote, service: "Pós-obra", duration: "3 dias" });
+    expect(message).toContain("Quantidade de dias: 3 dias");
+    expect(message).toContain("Valor estimado: R$ 3.497,00");
+    expect(quoteMessage(quote)).not.toContain("Valor estimado:");
+    expect(quoteMessage(quote)).toContain("Duração: 4 horas");
   });
 });
