@@ -17,7 +17,7 @@ export function CleanGallery() {
             <h2>
               Nossos <span className="script-text">trabalhos</span>
             </h2>
-            <p>Acompanhe no Instagram @rosimarylimpeza20f.</p>
+            <p>Acompanhe no Instagram @mariarosimeirynevesde.</p>
           </div>
           <a
             className="instagram-handle"
@@ -26,7 +26,7 @@ export function CleanGallery() {
             rel="noopener noreferrer"
           >
             <Instagram />
-            @rosimarylimpeza20f
+            @mariarosimeirynevesde
             <ArrowUpRight />
           </a>
         </div>

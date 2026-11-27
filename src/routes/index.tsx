@@ -675,7 +675,7 @@ function Index() {
                 >
                   <Instagram />
                   <div>
-                    <strong>@rosimarylimpeza20f</strong>
+                    <strong>@mariarosimeirynevesde</strong>
                     <span>Acompanhe nossos trabalhos</span>
                   </div>
                 </a>
@@ -758,7 +758,7 @@ function Index() {
                   (27) 99945-1591
                 </a>
                 <a href={business.instagram} target="_blank" rel="noopener noreferrer">
-                  @rosimarylimpeza20f
+                  @mariarosimeirynevesde
                 </a>
                 <a href={business.facebook} target="_blank" rel="noopener noreferrer">
                   Facebook

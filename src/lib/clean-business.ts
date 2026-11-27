@@ -2,7 +2,7 @@ export const business = {
   name: "Limpa Clean – Higienização e Limpeza",
   phone: "5527999451591",
   secondPhone: "5527999451591",
-  instagram: "https://instagram.com/rosimarylimpeza20f",
+  instagram: "https://www.instagram.com/mariarosimeirynevesde?gwpx=MWQ3amF4M3UyNTB3Zg==",
   facebook: "https://www.facebook.com/share/1DzyeHxPNo/",
   maps: "https://maps.app.goo.gl/2p5NfQrUvCpB43wr6",
   hours: "Segunda a sábado, 7h às 18h",
