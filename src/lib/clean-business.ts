@@ -3,6 +3,7 @@ export const business = {
   phone: "5527999451591",
   secondPhone: "5527999451591",
   instagram: "https://instagram.com/rosimarylimpeza20f",
+  facebook: "https://www.facebook.com/share/1DzyeHxPNo/",
   maps: "https://maps.app.goo.gl/2p5NfQrUvCpB43wr6",
   hours: "Segunda a sábado, 7h às 18h",
   /** URL da foto recortada (PNG transparente) da equipe; null mostra o espaço reservado. */

@@ -10,6 +10,7 @@ import {
   Check,
   Clock3,
   Droplets,
+  Facebook,
   House,
   Instagram,
   Leaf,
@@ -77,7 +78,7 @@ export const Route = createFileRoute("/")({
             opens: "07:00",
             closes: "18:00",
           },
-          sameAs: [business.instagram],
+          sameAs: [business.instagram, business.facebook],
           hasMap: business.maps,
         }),
       },
@@ -615,7 +616,7 @@ function Index() {
               <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
                 <MessageCircle />
                 <span>
-                  <small>FALE COM ROSIMARY</small>(27) 99902-4750
+                  <small>FALE COM ROSIMARY</small>(27) 99945-1591
                 </span>
               </a>
               <a
@@ -625,7 +626,7 @@ function Index() {
               >
                 <MessageCircle />
                 <span>
-                  <small>FALE COM A EQUIPE</small>(27) 99623-4108
+                  <small>FALE COM A EQUIPE</small>(27) 99945-1591
                 </span>
               </a>
             </div>
@@ -650,7 +651,7 @@ function Index() {
                 >
                   <MessageCircle />
                   <div>
-                    <strong>(27) 99902-4750</strong>
+                  <strong>(27) 99945-1591</strong>
                     <span>Rosimary Diarista</span>
                   </div>
                 </a>
@@ -662,7 +663,7 @@ function Index() {
                 >
                   <MessageCircle />
                   <div>
-                    <strong>(27) 99623-4108</strong>
+                  <strong>(27) 99945-1591</strong>
                     <span>Equipe Limpa Clean</span>
                   </div>
                 </a>
@@ -676,6 +677,18 @@ function Index() {
                   <div>
                     <strong>@rosimarylimpeza20f</strong>
                     <span>Acompanhe nossos trabalhos</span>
+                  </div>
+                </a>
+                <a
+                  className="contact-line"
+                  href={business.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Facebook />
+                  <div>
+                    <strong>Facebook</strong>
+                    <span>Acompanhe a Limpa Clean</span>
                   </div>
                 </a>
                 <a
@@ -735,17 +748,20 @@ function Index() {
               <h4>Fale com a gente</h4>
               <div className="footer-links">
                 <a href={whatsappUrl()} target="_blank" rel="noopener noreferrer">
-                  (27) 99902-4750
+                  (27) 99945-1591
                 </a>
                 <a
                   href={whatsappUrl(undefined, business.secondPhone)}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  (27) 99623-4108
+                  (27) 99945-1591
                 </a>
                 <a href={business.instagram} target="_blank" rel="noopener noreferrer">
                   @rosimarylimpeza20f
+                </a>
+                <a href={business.facebook} target="_blank" rel="noopener noreferrer">
+                  Facebook
                 </a>
               </div>
             </div>
