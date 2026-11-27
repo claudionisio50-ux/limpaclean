@@ -3,7 +3,10 @@ import { useEffect, useState } from "react";
 import {
   ArrowUpRight,
   ArrowRight,
+  Armchair,
+  BedDouble,
   Building2,
+  CarFront,
   Check,
   Clock3,
   Droplets,
@@ -16,6 +19,7 @@ import {
   Plus,
   ShieldCheck,
   Sparkles,
+  Sofa,
   SprayCan,
   Star,
   Truck,
@@ -153,6 +157,28 @@ const packages = [
       "Visita adaptada à sua necessidade",
       "Foco nas suas prioridades",
     ],
+  },
+];
+const specializedServices = [
+  {
+    icon: Sofa,
+    title: "Sofás",
+    text: "Higienização profunda para remover sujeiras, odores e ácaros dos estofados.",
+  },
+  {
+    icon: Armchair,
+    title: "Poltronas",
+    text: "Cuidado especial para renovar tecidos e preservar o conforto do seu estofado.",
+  },
+  {
+    icon: BedDouble,
+    title: "Colchões",
+    text: "Limpeza cuidadosa para ajudar a eliminar ácaros e melhorar a qualidade do descanso.",
+  },
+  {
+    icon: CarFront,
+    title: "Automotivo",
+    text: "Higienização interna de bancos, carpetes e estofados do seu veículo.",
   },
 ];
 const testimonials = [
@@ -398,6 +424,33 @@ function Index() {
                   </span>
                   {item.label}
                 </div>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section className="specialized-section section-space">
+          <div className="site-container">
+            <div className="section-heading centered specialized-heading reveal">
+              <span className="eyebrow">HIGIENIZAÇÃO ESPECIALIZADA</span>
+              <h2>Mais cuidado para o que faz parte da sua rotina.</h2>
+              <p>Também renovamos estofados, colchões e interiores automotivos com cuidado e técnica.</p>
+            </div>
+            <div className="specialized-grid">
+              {specializedServices.map((service) => (
+                <article className="specialized-card reveal" key={service.title}>
+                  <div className="specialized-icon"><service.icon /></div>
+                  <h3>{service.title}</h3>
+                  <p>{service.text}</p>
+                  <Button variant="service" asChild>
+                    <a
+                      href={whatsappUrl(`Olá, Limpa Clean! Gostaria de um orçamento para higienização de ${service.title}.`)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Solicitar orçamento <ArrowUpRight />
+                    </a>
+                  </Button>
+                </article>
               ))}
             </div>
           </div>
