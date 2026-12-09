@@ -1026,12 +1026,15 @@
   margin-top: 20px;
 }
 .gallery-section {
-  background: var(--muted);
+  background: var(--background);
 }
 .gallery-heading {
   display: flex;
   justify-content: space-between;
   align-items: center;
+}
+.gallery-heading p {
+  max-width: 510px;
 }
 .instagram-handle {
   display: flex;
@@ -1045,77 +1048,237 @@
   height: 16px;
   width: 16px;
 }
-.gallery-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 17px;
+.magazine-issue {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 13px;
+  margin-bottom: 28px;
+  border-top: 1px solid var(--foreground);
+  border-bottom: 1px solid var(--border);
+  color: var(--muted-foreground);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.8px;
 }
-.gallery-photo {
+.magazine-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 54px 24px;
+  align-items: start;
+}
+.magazine-card {
+  min-width: 0;
+}
+.magazine-card--feature,
+.magazine-card--wide {
+  grid-column: span 8;
+}
+.magazine-card--detail,
+.magazine-card--portrait,
+.magazine-card--campaign {
+  grid-column: span 4;
+}
+.magazine-media {
   display: block;
   position: relative;
   width: 100%;
-  height: auto;
-  aspect-ratio: 1;
-  overflow: hidden;
-  border-radius: 6px;
   padding: 0;
-}
-.gallery-photo img {
-  height: 100%;
-  width: 100%;
-  object-fit: cover;
-  transition: transform 0.5s;
-}
-.gallery-overlay {
-  position: absolute;
-  inset: 0;
-  background: var(--photo-shade);
-  color: var(--primary-foreground);
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 22px;
-  opacity: 0;
-  transition: opacity 0.25s;
-  white-space: normal;
+  overflow: hidden;
+  border: 0;
+  border-radius: 2px;
+  background: var(--muted);
   text-align: left;
-  font-size: 11px;
 }
-.gallery-photo:hover .gallery-overlay,
-.gallery-photo:focus-visible .gallery-overlay {
+.magazine-card--feature .magazine-media,
+.magazine-card--wide .magazine-media {
+  aspect-ratio: 4 / 3;
+}
+.magazine-card--detail .magazine-media,
+.magazine-card--portrait .magazine-media,
+.magazine-card--campaign .magazine-media {
+  aspect-ratio: 4 / 5;
+}
+.magazine-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.magazine-card--detail .magazine-media img {
+  object-position: 54% center;
+}
+.magazine-card--campaign .magazine-media {
+  background: var(--navy);
+}
+.magazine-card--campaign .magazine-media img {
+  object-fit: contain;
+}
+.magazine-expand {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  border-radius: 2px;
+  background: var(--background);
+  color: var(--primary);
+  box-shadow: var(--shadow-card);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.25s, transform 0.25s;
+}
+.magazine-expand svg {
+  width: 13px;
+  height: 13px;
+}
+.magazine-media:hover img,
+.magazine-media:focus-visible img {
+  transform: scale(1.035);
+}
+.magazine-media:hover .magazine-expand,
+.magazine-media:focus-visible .magazine-expand {
   opacity: 1;
+  transform: translateY(0);
 }
-.gallery-photo:hover img {
-  transform: scale(1.04);
+.magazine-media:focus-visible {
+  outline: 3px solid var(--action);
+  outline-offset: 4px;
 }
-.gallery-overlay svg {
-  flex-shrink: 0;
+.magazine-caption {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: start;
+  gap: 13px;
+  padding-top: 15px;
+  margin-top: 14px;
+  border-top: 1px solid var(--border);
+}
+.magazine-number {
+  color: var(--action-hover);
+  font-family: var(--font-editorial);
+  font-size: 23px;
+  line-height: 1;
+}
+.magazine-category {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--muted-foreground);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+}
+.magazine-caption h3 {
+  font-family: var(--font-editorial);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+.magazine-caption > svg {
+  width: 17px;
+  height: 17px;
+  color: var(--primary);
+}
+.magazine-quote {
+  grid-column: span 4;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 44px 34px;
+  border-left: 3px solid var(--action);
+  background: var(--accent);
+}
+.magazine-quote > svg {
+  width: 25px;
+  height: 25px;
+  margin-bottom: 28px;
+  color: var(--action-hover);
+}
+.magazine-quote p {
+  margin: 0 0 22px;
+  color: var(--primary);
+  font-family: var(--font-editorial);
+  font-size: 42px;
+  line-height: 1.02;
+}
+.magazine-quote p em {
+  color: var(--action-hover);
+  font-weight: 500;
+}
+.magazine-quote > span {
+  max-width: 260px;
+  color: var(--muted-foreground);
+  font-size: 11px;
+  line-height: 1.8;
 }
 .gallery-bottom {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-top: 27px;
+  gap: 24px;
+  padding-top: 28px;
+  margin-top: 54px;
+  border-top: 1px solid var(--border);
 }
 .gallery-bottom > span {
-  font-size: 9px;
   color: var(--muted-foreground);
+  font-family: var(--font-editorial);
+  font-size: 18px;
+  font-style: italic;
 }
 .gallery-bottom a {
   font-size: 11px;
 }
-.photo-lightbox {
-  max-width: 650px;
+.magazine-lightbox {
   width: calc(100% - 32px);
-  max-height: 90dvh;
+  max-width: 1040px;
+  max-height: 92dvh;
   overflow: auto;
+  padding: 24px;
 }
-.photo-lightbox > img {
-  max-height: 60dvh;
+.magazine-lightbox-heading {
+  padding-right: 36px;
+}
+.magazine-lightbox-heading > span {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--action-hover);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+.magazine-lightbox-heading h2 {
+  font-family: var(--font-editorial);
+  font-size: 30px;
+  font-weight: 500;
+}
+.magazine-lightbox-heading p {
+  margin-top: 5px;
+  font-size: 10px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+.magazine-lightbox > img {
   width: 100%;
+  max-height: 65dvh;
   object-fit: contain;
-  border-radius: 4px;
+  background: var(--muted);
+}
+.magazine-lightbox-controls {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.magazine-lightbox-controls a,
+.magazine-lightbox-controls button {
+  font-size: 11px;
 }
 .steps-grid {
   display: grid;
@@ -1910,24 +2073,90 @@
   .instagram-handle {
     display: none;
   }
-  .gallery-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+  .magazine-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 12px;
   }
-  .gallery-overlay {
-    padding: 10px;
-    font-size: 8px;
+  .magazine-card--feature,
+  .magazine-card--wide {
+    grid-column: 1 / -1;
   }
-  .gallery-overlay > svg:first-child {
+  .magazine-card--detail,
+  .magazine-card--portrait,
+  .magazine-card--campaign,
+  .magazine-quote {
+    grid-column: span 1;
+  }
+  .magazine-issue {
+    margin-bottom: 20px;
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+  .magazine-caption {
+    grid-template-columns: auto 1fr;
+    gap: 8px;
+    padding-top: 10px;
+    margin-top: 10px;
+  }
+  .magazine-caption > svg {
     display: none;
+  }
+  .magazine-number {
+    font-size: 18px;
+  }
+  .magazine-category {
+    font-size: 6px;
+    letter-spacing: 0.8px;
+  }
+  .magazine-caption h3 {
+    font-size: 19px;
+  }
+  .magazine-expand {
+    right: 9px;
+    bottom: 9px;
+    padding: 8px;
+    opacity: 1;
+    transform: none;
+    font-size: 0;
+  }
+  .magazine-expand svg {
+    width: 14px;
+    height: 14px;
+  }
+  .magazine-quote {
+    grid-column: 1 / -1;
+    min-height: 230px;
+    padding: 30px 26px;
+  }
+  .magazine-quote > svg {
+    width: 19px;
+    height: 19px;
+    margin-bottom: 18px;
+  }
+  .magazine-quote p {
+    margin-bottom: 14px;
+    font-size: 30px;
+  }
+  .magazine-quote > span {
+    font-size: 9px;
   }
   .gallery-bottom {
     flex-direction: column;
     gap: 22px;
+    margin-top: 38px;
     text-align: center;
   }
   .gallery-bottom > span {
-    font-size: 8px;
+    font-size: 16px;
+  }
+  .magazine-lightbox {
+    padding: 18px;
+  }
+  .magazine-lightbox-heading h2 {
+    font-size: 25px;
+  }
+  .magazine-lightbox > img {
+    max-height: 62dvh;
   }
   .steps-grid {
     grid-template-columns: 1fr 1fr;
@@ -2300,89 +2529,28 @@
   .brand-logo { width: 120px; height: 70px; }
 }
 
-/* Real work gallery placeholders: replace each card content with a real photo in Lovable. */
-.work-gallery-grid {
-  grid-template-columns: repeat(3, 1fr);
-}
 .gallery-google-link {
   color: var(--primary);
 }
-.gallery-placeholder {
-  display: flex;
-  align-items: stretch;
-  justify-content: stretch;
-  border: 1px dashed color-mix(in srgb, var(--primary) 35%, var(--border));
-  background:
-    radial-gradient(circle at 25% 20%, color-mix(in srgb, var(--action) 20%, transparent), transparent 36%),
-    linear-gradient(145deg, color-mix(in srgb, var(--accent) 88%, white), var(--background));
-  color: var(--primary);
-  text-decoration: none;
-  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
-}
-.gallery-placeholder:hover,
-.gallery-placeholder:focus-visible {
-  border-color: var(--action);
-  box-shadow: var(--shadow-card);
-  transform: translateY(-4px);
-}
-.gallery-placeholder-content {
-  display: flex;
-  min-height: 100%;
-  width: 100%;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 28px 20px;
-  text-align: center;
-}
-.gallery-placeholder-content > svg {
-  width: 34px;
-  height: 34px;
-  color: var(--action-hover);
-  stroke-width: 1.4;
-}
-.gallery-placeholder-content strong {
-  font-family: var(--font-display);
-  font-size: 15px;
-  font-weight: 800;
-}
-.gallery-placeholder-content small {
-  max-width: 190px;
-  color: var(--muted-foreground);
-  font-size: 10px;
-  line-height: 1.5;
-}
-.gallery-placeholder-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  margin-top: 6px;
-  color: var(--primary);
-  font-size: 9px;
-  font-weight: 700;
-}
-.gallery-placeholder-link svg {
-  width: 13px;
-  height: 13px;
-}
-@media (max-width: 640px) {
-  .work-gallery-grid {
-    grid-template-columns: 1fr 1fr;
+@media (min-width: 641px) and (max-width: 900px) {
+  .magazine-grid {
+    gap: 38px 18px;
   }
-  .gallery-placeholder-content {
-    padding: 20px 10px;
-    gap: 7px;
+  .magazine-card--feature,
+  .magazine-card--wide,
+  .magazine-quote {
+    grid-column: 1 / -1;
   }
-  .gallery-placeholder-content > svg {
-    width: 27px;
-    height: 27px;
+  .magazine-card--detail,
+  .magazine-card--portrait,
+  .magazine-card--campaign {
+    grid-column: span 6;
   }
-  .gallery-placeholder-content strong {
-    font-size: 11px;
+  .magazine-quote {
+    min-height: 280px;
+    padding: 36px;
   }
-  .gallery-placeholder-content small,
-  .gallery-placeholder-link {
-    font-size: 8px;
+  .magazine-quote p {
+    font-size: 40px;
   }
 }
