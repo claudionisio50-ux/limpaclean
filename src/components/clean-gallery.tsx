@@ -1,88 +1,76 @@
-import { useState } from "react";
-import { ArrowUpRight, Instagram } from "lucide-react";
+import { ArrowUpRight, ImagePlus, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
-import { gallery } from "@/lib/gallery";
-import { business } from "@/lib/clean-business";
+import { gallery, galleryProfileLink } from "@/lib/gallery";
 
 export function CleanGallery() {
-  const [selected, setSelected] = useState<number | null>(null);
-  const photo = selected === null ? undefined : gallery[selected];
   return (
-    <section id="galeria" className="section-space gallery-section">
+    <section id="galeria" className="section-space gallery-section" aria-labelledby="gallery-title">
       <div className="site-container">
         <div className="section-heading gallery-heading reveal">
           <div>
             <span className="eyebrow">CAPRICHO QUE DÁ PARA VER</span>
-            <h2>
+            <h2 id="gallery-title">
               Nossos <span className="script-text">trabalhos</span>
             </h2>
-            <p>Acompanhe no Instagram @mariarosimeirynevesde.</p>
+            <p>Em breve, esta galeria terá fotos reais dos serviços da Limpa Clean.</p>
           </div>
           <a
-            className="instagram-handle"
-            href={business.instagram}
+            className="instagram-handle gallery-google-link"
+            href={galleryProfileLink}
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Instagram />
-            @mariarosimeirynevesde
-            <ArrowUpRight />
+            <MapPin aria-hidden="true" />
+            Ver no Google Maps
+            <ArrowUpRight aria-hidden="true" />
           </a>
         </div>
-        <div className="gallery-grid">
+
+        <div className="gallery-grid work-gallery-grid">
           {gallery.map((item, index) => (
-            <Button
-              key={item.src}
-              variant="ghost"
-              className="gallery-photo reveal"
-              onClick={() => setSelected(index)}
-              aria-label={`Abrir foto: ${item.legenda}`}
+            <a
+              key={`${item.legenda}-${index}`}
+              className={`gallery-photo reveal${item.src ? " gallery-photo-ready" : " gallery-placeholder"}`}
+              href={item.link}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${item.legenda}. Abrir no Google Maps.`}
             >
-              <img src={item.src} alt={item.legenda} loading="lazy" />
-              <span className="gallery-overlay">
-                <Instagram />
-                <span>{item.legenda}</span>
-                <ArrowUpRight />
-              </span>
-            </Button>
+              {item.src ? (
+                <>
+                  <img src={item.src} alt={item.legenda} loading="lazy" />
+                  <span className="gallery-overlay">
+                    <span>{item.legenda}</span>
+                    <ArrowUpRight aria-hidden="true" />
+                  </span>
+                </>
+              ) : (
+                <span className="gallery-placeholder-content">
+                  <ImagePlus aria-hidden="true" />
+                  <strong>Adicionar foto {String(index + 1).padStart(2, "0")}</strong>
+                  <small>{item.legenda}</small>
+                  <span className="gallery-placeholder-link">
+                    Abrir referência no Google <ArrowUpRight aria-hidden="true" />
+                  </span>
+                </span>
+              )}
+            </a>
           ))}
         </div>
+
         <div className="gallery-bottom">
-          <span>Ambientes ilustrativos. Em breve, fotos reais dos nossos trabalhos.</span>
+          <span>
+            As imagens podem ser inseridas depois diretamente no Lovable, substituindo cada espaço
+            reservado.
+          </span>
           <Button variant="heroOutline" size="cta" asChild>
-            <a href={business.instagram} target="_blank" rel="noopener noreferrer">
-              <Instagram />
-              Seguir no Instagram
-              <ArrowUpRight />
+            <a href={galleryProfileLink} target="_blank" rel="noopener noreferrer">
+              <MapPin aria-hidden="true" />
+              Ver todas no Google
+              <ArrowUpRight aria-hidden="true" />
             </a>
           </Button>
         </div>
-        <Dialog
-          open={photo !== undefined}
-          onOpenChange={(open) => {
-            if (!open) setSelected(null);
-          }}
-        >
-          <DialogContent className="photo-lightbox">
-            {photo && (
-              <>
-                <DialogTitle>{photo.legenda}</DialogTitle>
-                <img src={photo.src} alt={photo.legenda} />
-                <DialogDescription>
-                  Imagem ilustrativa de ambiente e cuidado profissional.
-                </DialogDescription>
-                <Button variant="whatsapp" size="cta" asChild>
-                  <a href={photo.link} target="_blank" rel="noopener noreferrer">
-                    <Instagram />
-                    Ver no Instagram
-                    <ArrowUpRight />
-                  </a>
-                </Button>
-              </>
-            )}
-          </DialogContent>
-        </Dialog>
       </div>
     </section>
   );

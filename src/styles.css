@@ -2299,3 +2299,90 @@
   .editorial-image { object-position: 70% center; }
   .brand-logo { width: 120px; height: 70px; }
 }
+
+/* Real work gallery placeholders: replace each card content with a real photo in Lovable. */
+.work-gallery-grid {
+  grid-template-columns: repeat(3, 1fr);
+}
+.gallery-google-link {
+  color: var(--primary);
+}
+.gallery-placeholder {
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  border: 1px dashed color-mix(in srgb, var(--primary) 35%, var(--border));
+  background:
+    radial-gradient(circle at 25% 20%, color-mix(in srgb, var(--action) 20%, transparent), transparent 36%),
+    linear-gradient(145deg, color-mix(in srgb, var(--accent) 88%, white), var(--background));
+  color: var(--primary);
+  text-decoration: none;
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+.gallery-placeholder:hover,
+.gallery-placeholder:focus-visible {
+  border-color: var(--action);
+  box-shadow: var(--shadow-card);
+  transform: translateY(-4px);
+}
+.gallery-placeholder-content {
+  display: flex;
+  min-height: 100%;
+  width: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 28px 20px;
+  text-align: center;
+}
+.gallery-placeholder-content > svg {
+  width: 34px;
+  height: 34px;
+  color: var(--action-hover);
+  stroke-width: 1.4;
+}
+.gallery-placeholder-content strong {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 800;
+}
+.gallery-placeholder-content small {
+  max-width: 190px;
+  color: var(--muted-foreground);
+  font-size: 10px;
+  line-height: 1.5;
+}
+.gallery-placeholder-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 6px;
+  color: var(--primary);
+  font-size: 9px;
+  font-weight: 700;
+}
+.gallery-placeholder-link svg {
+  width: 13px;
+  height: 13px;
+}
+@media (max-width: 640px) {
+  .work-gallery-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+  .gallery-placeholder-content {
+    padding: 20px 10px;
+    gap: 7px;
+  }
+  .gallery-placeholder-content > svg {
+    width: 27px;
+    height: 27px;
+  }
+  .gallery-placeholder-content strong {
+    font-size: 11px;
+  }
+  .gallery-placeholder-content small,
+  .gallery-placeholder-link {
+    font-size: 8px;
+  }
+}

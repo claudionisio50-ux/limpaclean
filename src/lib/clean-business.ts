@@ -4,7 +4,7 @@ export const business = {
   secondPhone: "5527999451591",
   instagram: "https://www.instagram.com/mariarosimeirynevesde?gwpx=MWQ3amF4M3UyNTB3Zg==",
   facebook: "https://www.facebook.com/share/1DzyeHxPNo/",
-  maps: "https://maps.app.goo.gl/2p5NfQrUvCpB43wr6",
+  maps: "https://maps.app.goo.gl/xoquiwhAyLosPi8z5",
   hours: "Segunda a sábado, 7h às 18h",
   /** URL da foto recortada (PNG transparente) da equipe; null mostra o espaço reservado. */
   teamPhoto: null as string | null,
