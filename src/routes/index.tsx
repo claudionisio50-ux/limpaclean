@@ -33,6 +33,7 @@ import { Button } from "@/components/ui/button";
 import { QuoteForm } from "@/components/quote-form";
 import { BeforeAfter } from "@/components/before-after";
 import { CleanGallery } from "@/components/clean-gallery";
+import { CleanVideos } from "@/components/clean-videos";
 import { business, whatsappUrl } from "@/lib/clean-business";
 import apartmentAsset from "@/assets/serra-apartment.asset.json";
 import limpaCleanLogo from "@/assets/limpa-clean-logo-premium-clean.png";
@@ -90,6 +91,7 @@ const navigation = [
   { label: "Serviços", id: "servicos" },
   { label: "Orçamento", id: "orcamento" },
   { label: "Galeria", id: "galeria" },
+  { label: "Vídeos", id: "videos" },
   { label: "Como funciona", id: "como-funciona" },
   { label: "Depoimentos", id: "depoimentos" },
   { label: "Contato", id: "contato" },
@@ -153,11 +155,7 @@ const packages = [
   {
     name: "Personalizado",
     price: "R$ 115 por hora",
-    features: [
-      "2 profissionais",
-      "Visita adaptada à sua necessidade",
-      "Foco nas suas prioridades",
-    ],
+    features: ["2 profissionais", "Visita adaptada à sua necessidade", "Foco nas suas prioridades"],
   },
 ];
 const specializedServices = [
@@ -286,7 +284,9 @@ function Index() {
   }, []);
   return (
     <>
-      <header className={`site-header editorial-header${headerSolid || menuOpen ? " is-solid" : ""}`}>
+      <header
+        className={`site-header editorial-header${headerSolid || menuOpen ? " is-solid" : ""}`}
+      >
         <div className="site-container header-inner">
           <Brand />
           <nav className="desktop-nav" aria-label="Menu principal">
@@ -332,28 +332,47 @@ function Index() {
           <div className="editorial-wash" aria-hidden="true" />
           <div className="site-container editorial-content">
             <div className="editorial-copy">
-              <p className="editorial-eyebrow">LIMPA CLEAN · PÓS-OBRA E HIGIENIZAÇÃO · SERRA E VITÓRIA/ES</p>
+              <p className="editorial-eyebrow">
+                LIMPA CLEAN · PÓS-OBRA E HIGIENIZAÇÃO · SERRA E VITÓRIA/ES
+              </p>
               <h1>
                 <span>Sua obra termina.</span>
-                <em>A nossa entrega<br />começa.</em>
+                <em>
+                  A nossa entrega
+                  <br />
+                  começa.
+                </em>
               </h1>
               <p className="editorial-description">
-                Limpeza pós-obra, residencial e higienização para casas, apartamentos e áreas gourmet na Serra e em Vitória. Seu imóvel limpo, cheiroso e renovado.
+                Limpeza pós-obra, residencial e higienização para casas, apartamentos e áreas
+                gourmet na Serra e em Vitória. Seu imóvel limpo, cheiroso e renovado.
               </p>
               <div className="editorial-actions">
                 <Button variant="editorialPrimary" size="cta" asChild>
-                  <a href="#orcamento">Solicitar orçamento <ArrowRight /></a>
+                  <a href="#orcamento">
+                    Solicitar orçamento <ArrowRight />
+                  </a>
                 </Button>
                 <Button variant="editorialOutline" size="cta" asChild>
-                  <a href={whatsappUrl("Olá, Limpa Clean! Gostaria de um orçamento.")} target="_blank" rel="noopener noreferrer">
+                  <a
+                    href={whatsappUrl("Olá, Limpa Clean! Gostaria de um orçamento.")}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
                     <MessageCircle /> Falar no WhatsApp
                   </a>
                 </Button>
               </div>
               <ul className="editorial-assurances">
-                <li><Check /> Vistoria antes do serviço</li>
-                <li><Check /> Equipe uniformizada</li>
-                <li><Check /> Garantia de retoque</li>
+                <li>
+                  <Check /> Vistoria antes do serviço
+                </li>
+                <li>
+                  <Check /> Equipe uniformizada
+                </li>
+                <li>
+                  <Check /> Garantia de retoque
+                </li>
               </ul>
             </div>
           </div>
@@ -434,17 +453,23 @@ function Index() {
             <div className="section-heading centered specialized-heading reveal">
               <span className="eyebrow">HIGIENIZAÇÃO ESPECIALIZADA</span>
               <h2>Mais cuidado para o que faz parte da sua rotina.</h2>
-              <p>Também renovamos estofados, colchões e interiores automotivos com cuidado e técnica.</p>
+              <p>
+                Também renovamos estofados, colchões e interiores automotivos com cuidado e técnica.
+              </p>
             </div>
             <div className="specialized-grid">
               {specializedServices.map((service) => (
                 <article className="specialized-card reveal" key={service.title}>
-                  <div className="specialized-icon"><service.icon /></div>
+                  <div className="specialized-icon">
+                    <service.icon />
+                  </div>
                   <h3>{service.title}</h3>
                   <p>{service.text}</p>
                   <Button variant="service" asChild>
                     <a
-                      href={whatsappUrl(`Olá, Limpa Clean! Gostaria de um orçamento para higienização de ${service.title}.`)}
+                      href={whatsappUrl(
+                        `Olá, Limpa Clean! Gostaria de um orçamento para higienização de ${service.title}.`,
+                      )}
                       target="_blank"
                       rel="noopener noreferrer"
                     >
@@ -465,7 +490,10 @@ function Index() {
             </div>
             <div className="package-grid">
               {packages.map((pkg) => (
-                <article className={`package-card reveal${pkg.featured ? " package-card-featured" : ""}`} key={pkg.name}>
+                <article
+                  className={`package-card reveal${pkg.featured ? " package-card-featured" : ""}`}
+                  key={pkg.name}
+                >
                   {pkg.featured && <span className="package-badge">Mais completo</span>}
                   <div className="package-card-top">
                     <span className="package-label">Pacote</span>
@@ -475,7 +503,9 @@ function Index() {
                   {pkg.note && <p className="package-note">{pkg.note}</p>}
                   <ul className="package-features">
                     {pkg.features.map((feature) => (
-                      <li key={feature}><Check /> {feature}</li>
+                      <li key={feature}>
+                        <Check /> {feature}
+                      </li>
                     ))}
                   </ul>
                   <Button variant="whatsapp" size="cta" className="package-cta" asChild>
@@ -491,12 +521,15 @@ function Index() {
                 </article>
               ))}
             </div>
-            <p className="packages-disclaimer">Valores sujeitos a confirmação após avaliação do imóvel.</p>
+            <p className="packages-disclaimer">
+              Valores sujeitos a confirmação após avaliação do imóvel.
+            </p>
           </div>
         </section>
         <QuoteForm />
         <BeforeAfter />
         <CleanGallery />
+        <CleanVideos />
         <section id="como-funciona" className="section-space">
           <div className="site-container">
             <div className="section-heading centered reveal">
@@ -560,7 +593,9 @@ function Index() {
                     </span>
                     <div>
                       <strong>{review.name}</strong>
-                      <small>{review.google ? "Avaliação no Google" : "Depoimento de cliente"}</small>
+                      <small>
+                        {review.google ? "Avaliação no Google" : "Depoimento de cliente"}
+                      </small>
                     </div>
                   </div>
                 </article>
@@ -651,7 +686,7 @@ function Index() {
                 >
                   <MessageCircle />
                   <div>
-                  <strong>(27) 99945-1591</strong>
+                    <strong>(27) 99945-1591</strong>
                     <span>Rosimary Diarista</span>
                   </div>
                 </a>
@@ -663,7 +698,7 @@ function Index() {
                 >
                   <MessageCircle />
                   <div>
-                  <strong>(27) 99945-1591</strong>
+                    <strong>(27) 99945-1591</strong>
                     <span>Equipe Limpa Clean</span>
                   </div>
                 </a>
