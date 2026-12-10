@@ -1,3 +1,5 @@
+import video02 from "@/assets/limpa-clean-trabalho-02.mp4.asset.json";
+
 export const cleanVideos = [
   {
     src: "/videos/limpa-clean-trabalho-01.mp4",
@@ -5,8 +7,8 @@ export const cleanVideos = [
     description: "Um registro real de um atendimento de limpeza.",
   },
   {
-    src: "",
-    title: "Adicionar segundo vídeo",
-    description: "Espaço reservado para o próximo vídeo real da equipe.",
+    src: video02.url,
+    title: "Limpeza pesada no piso",
+    description: "Máquina rotativa e produto específico tirando o peso do piso.",
   },
 ];
